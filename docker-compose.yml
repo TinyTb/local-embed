@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  local-embed:
+    build: .
+    ports:
+      - "3457:3457"
+    environment:
+      - EMBEDDING_PORT=3457
+      - EMBEDDING_NO_AUTH=true
+      # - EMBEDDING_API_KEY=your-secret-key  # uncomment to require auth
+      # - EMBEDDING_MODEL=hf:ggml-org/embeddinggemma-300M-GGUF/embeddinggemma-300M-Q8_0.gguf
+    volumes:
+      # Persist the downloaded model across container restarts
+      - model-cache:/root/.cache
+      # Persist analytics
+      - ./stats.json:/app/stats.json
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3457/health').then(r=>r.json()).then(d=>{if(d.status!=='ok')throw 1}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+
+volumes:
+  model-cache:

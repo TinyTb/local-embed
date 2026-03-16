@@ -1,0 +1,51 @@
+{
+  "name": "local-embed",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Run a local OpenAI-compatible embedding server. One command, zero API calls, JS-native. Powered by EmbeddingGemma + node-llama-cpp.",
+  "keywords": [
+    "embeddings",
+    "openai",
+    "local",
+    "llama",
+    "gguf",
+    "vector",
+    "semantic-search",
+    "rag",
+    "node-llama-cpp",
+    "embedding-api",
+    "self-hosted",
+    "privacy",
+    "offline"
+  ],
+  "author": "Elliot Lee",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TinyTb/local-embed"
+  },
+  "homepage": "https://github.com/TinyTb/local-embed#readme",
+  "bugs": {
+    "url": "https://github.com/TinyTb/local-embed/issues"
+  },
+  "bin": {
+    "local-embed": "./bin/local-embed.js"
+  },
+  "main": "src/server.js",
+  "files": [
+    "src/",
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "node-llama-cpp": "^3.17.1"
+  }
+}

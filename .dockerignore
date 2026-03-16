@@ -1,0 +1,7 @@
+node_modules
+core
+stats.json
+*.log
+.env
+.git
+.github
